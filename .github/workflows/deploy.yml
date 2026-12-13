@@ -1,0 +1,21 @@
+name: Deploy Webpage to Localhost
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy index.html to localhost web folder
+        run: |
+          TARGET_DIR="/var/www/webinar-test"
+          sudo mkdir -p "$TARGET_DIR"
+          sudo cp index.html "$TARGET_DIR/index.html"
+          sudo chmod -R a+rX "$TARGET_DIR"
